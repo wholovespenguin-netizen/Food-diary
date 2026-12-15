@@ -1,0 +1,10 @@
+```json
+{
+  "name": "Дневник питания",
+  "short_name": "Дневник",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1976d2"
+}
