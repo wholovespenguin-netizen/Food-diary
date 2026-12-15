@@ -28,14 +28,8 @@
       background: var(--bg);
       color: var(--text);
     }
-    h1 {
-      font-size: 22px;
-      margin: 4px 0 12px;
-    }
-    h2 {
-      font-size: 18px;
-      margin: 0 0 10px;
-    }
+    h1 { font-size: 22px; margin: 4px 0 12px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -49,7 +43,7 @@
       color: var(--muted);
       margin: 10px 0 4px;
     }
-    input, select, button {
+    input, button {
       width: 100%;
       font-size: 16px;
       padding: 12px;
@@ -66,10 +60,7 @@
       margin-top: 10px;
       cursor: pointer;
     }
-    button.secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    button.secondary { background: var(--accent-soft); color: var(--accent); }
     button.danger {
       background: #fdecea;
       color: var(--danger);
@@ -78,30 +69,11 @@
       margin-top: 0;
       font-size: 14px;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .stat {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 10px 4px;
-    }
-    .stat strong {
-      display: block;
-      font-size: 18px;
-    }
-    .stat span {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .stat { background: var(--bg); border-radius: 10px; padding: 10px 4px; }
+    .stat strong { display: block; font-size: 18px; }
+    .stat span { font-size: 12px; color: var(--muted); }
     .row {
       display: flex;
       justify-content: space-between;
@@ -111,18 +83,12 @@
       border-bottom: 1px solid var(--border);
     }
     .row:last-child { border-bottom: none; }
-    .meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .tab { display: none; }
     .tab.active { display: block; }
     .nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: #fff;
@@ -130,27 +96,10 @@
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       gap: 6px;
     }
-    .nav button {
-      margin: 0;
-      padding: 12px 6px;
-      font-size: 14px;
-      background: transparent;
-      color: var(--muted);
-    }
-    .nav button.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    #reader {
-      margin-top: 10px;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    #scanStatus {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .nav button { margin: 0; padding: 12px 6px; font-size: 14px; background: transparent; color: var(--muted); }
+    .nav button.active { background: var(--accent-soft); color: var(--accent); }
+    #reader { margin-top: 10px; border-radius: 10px; overflow: hidden; }
+    #scanStatus { font-size: 14px; color: var(--muted); margin-top: 8px; }
     .hidden { display: none; }
   </style>
 </head>
@@ -171,8 +120,9 @@
 
     <div class="card">
       <h2>Добавить приём пищи</h2>
-      <label for="diaryProduct">Продукт из базы</label>
-      <select id="diaryProduct"></select>
+      <label for="diaryProductInput">Продукт из базы (начните вводить название)</label>
+      <input id="diaryProductInput" type="text" list="diaryProductList" placeholder="Например, творог">
+      <datalist id="diaryProductList"></datalist>
       <label for="diaryGrams">Вес порции (г)</label>
       <input id="diaryGrams" type="number" inputmode="decimal" min="1" step="0.1" placeholder="Например, 150">
       <button id="addDiaryBtn">Добавить в дневник</button>
@@ -200,22 +150,10 @@
       <label for="prodName">Название</label>
       <input id="prodName" type="text" placeholder="Творог 5%">
       <div class="grid-2">
-        <div>
-          <label for="prodKcal">Ккал / 100 г</label>
-          <input id="prodKcal" type="number" inputmode="decimal" step="0.1">
-        </div>
-        <div>
-          <label for="prodP">Белки / 100 г</label>
-          <input id="prodP" type="number" inputmode="decimal" step="0.1">
-        </div>
-        <div>
-          <label for="prodF">Жиры / 100 г</label>
-          <input id="prodF" type="number" inputmode="decimal" step="0.1">
-        </div>
-        <div>
-          <label for="prodC">Углеводы / 100 г</label>
-          <input id="prodC" type="number" inputmode="decimal" step="0.1">
-        </div>
+        <div><label for="prodKcal">Ккал / 100 г</label><input id="prodKcal" type="number" inputmode="decimal" step="0.1"></div>
+        <div><label for="prodP">Белки / 100 г</label><input id="prodP" type="number" inputmode="decimal" step="0.1"></div>
+        <div><label for="prodF">Жиры / 100 г</label><input id="prodF" type="number" inputmode="decimal" step="0.1"></div>
+        <div><label for="prodC">Углеводы / 100 г</label><input id="prodC" type="number" inputmode="decimal" step="0.1"></div>
       </div>
       <button id="saveProdBtn">Сохранить продукт</button>
     </div>
@@ -232,14 +170,8 @@
       <label for="bodyDate">Дата</label>
       <input id="bodyDate" type="date">
       <div class="grid-2">
-        <div>
-          <label for="bodyWeight">Вес (кг)</label>
-          <input id="bodyWeight" type="number" inputmode="decimal" step="0.1" placeholder="72.4">
-        </div>
-        <div>
-          <label for="bodySteps">Шаги</label>
-          <input id="bodySteps" type="number" inputmode="numeric" step="1" placeholder="8500">
-        </div>
+        <div><label for="bodyWeight">Вес (кг)</label><input id="bodyWeight" type="number" inputmode="decimal" step="0.1" placeholder="72.4"></div>
+        <div><label for="bodySteps">Шаги</label><input id="bodySteps" type="number" inputmode="numeric" step="1" placeholder="8500"></div>
       </div>
       <button id="saveBodyBtn">Сохранить замер</button>
     </div>
@@ -273,10 +205,10 @@
 
   <script>
     const STORAGE_KEY = 'personal_food_diary_v1';
+    const el = (id) => document.getElementById(id);
     const todayStr = () => {
       const d = new Date();
-      const offset = d.getTimezoneOffset() * 60000;
-      return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     };
     const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
     const toNum = (v) => {
@@ -284,44 +216,27 @@
       const n = Number(String(v).replace(',', '.').trim());
       return Number.isFinite(n) ? n : null;
     };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[m]));
-    }
-
-    function loadState() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        return {
-          products: Array.isArray(parsed.products) ? parsed.products : [],
-          diary: parsed.diary && typeof parsed.diary === 'object' ? parsed.diary : {},
-          body: parsed.body && typeof parsed.body === 'object' ? parsed.body : {}
-        };
-      } catch {
-        return { products: [], diary: {}, body: {} };
-      }
-    }
-
-    let state = loadState();
+    let state = { products: [], diary: {}, body: {} };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      state.products = Array.isArray(saved.products) ? saved.products : [];
+      state.diary = saved.diary && typeof saved.diary === 'object' ? saved.diary : {};
+      state.body = saved.body && typeof saved.body === 'object' ? saved.body : {};
+    } catch {}
     const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
-    const el = (id) => document.getElementById(id);
     el('diaryDate').value = todayStr();
     el('bodyDate').value = todayStr();
 
     document.querySelectorAll('.nav button').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.onclick = () => {
         document.querySelectorAll('.nav button').forEach((b) => b.classList.remove('active'));
         document.querySelectorAll('.tab').forEach((t) => t.classList.remove('active'));
         btn.classList.add('active');
         el('tab-' + btn.dataset.tab).classList.add('active');
-      });
+      };
     });
 
     function renderDiary() {
@@ -329,111 +244,77 @@
       const items = state.diary[date] || [];
       let kcal = 0, p = 0, f = 0, c = 0;
       const list = el('diaryList');
-      list.innerHTML = '';
-
-      if (!items.length) {
-list.innerHTML = 'За эту дату записей пока нет.';
-} else {
-items.forEach((item, idx) => {
-kcal += item.kcal;
-p += item.p;
-f += item.f;
-c += item.c;
-const row = document.createElement('div');
-row.className = 'row';
-row.innerHTML = <div><div><strong>${escapeHtml(item.name)}</strong> — ${round1(item.grams)} г</div><div class="meta">${round1(item.kcal)} ккал · Б ${round1(item.p)} · Ж ${round1(item.f)} · У ${round1(item.c)}</div></div>;
-const del = document.createElement('button');
-del.className = 'danger';
-del.textContent = 'Удалить';
-del.onclick = () => {
-state.diary[date].splice(idx, 1);
-saveState();
-renderDiary();
-};
+      list.innerHTML = items.length ? '' : '<div class="meta">За эту дату записей пока нет.</div>';
+      items.forEach((item, idx) => {
+        kcal += item.kcal; p += item.p; f += item.f; c += item.c;
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = '<div><div><strong>' + esc(item.name) + '</strong> — ' + round1(item.grams) + ' г</div><div class="meta">' + round1(item.kcal) + ' ккал · Б ' + round1(item.p) + ' · Ж ' + round1(item.f) + ' · У ' + round1(item.c) + '</div></div>';
+        const del = document.createElement('button');
+        del.className = 'danger';
+        del.textContent = 'Удалить';
+del.onclick = () => { state.diary[date].splice(idx, 1); saveState(); renderDiary(); };
 row.appendChild(del);
 list.appendChild(row);
 });
-}
 el('sumKcal').textContent = round1(kcal);
 el('sumP').textContent = round1(p);
 el('sumF').textContent = round1(f);
 el('sumC').textContent = round1(c);
 }
 function renderProducts() {
-const select = el('diaryProduct');
+const dl = el('diaryProductList');
 const list = el('productList');
-select.innerHTML = '';
-list.innerHTML = '';
-if (!state.products.length) {
-const opt = document.createElement('option');
-opt.value = '';
-opt.textContent = 'Сначала добавьте продукт во вкладке «Продукты»';
-select.appendChild(opt);
-list.innerHTML = 'База пуста. Добавьте продукт вручную или отсканируйте упаковку.';
-return;
-}
+dl.innerHTML = '';
+list.innerHTML = state.products.length ? '' : 'База пуста. Добавьте продукт ниже или отсканируйте упаковку.';
 state.products.forEach((prod) => {
 const opt = document.createElement('option');
-opt.value = prod.id;
-opt.textContent = ${prod.name} (${round1(prod.kcal)} ккал);
-select.appendChild(opt);
+opt.value = prod.name;
+dl.appendChild(opt);
 const row = document.createElement('div');
 row.className = 'row';
-row.innerHTML = <div><div><strong>${escapeHtml(prod.name)}</strong></div><div class="meta">${round1(prod.kcal)} ккал · Б ${round1(prod.p)} · Ж ${round1(prod.f)} · У ${round1(prod.c)}${prod.code ? ' · код ' + escapeHtml(prod.code) : ''}</div></div>;
+row.innerHTML = '' + esc(prod.name) + '' + round1(prod.kcal) + ' ккал · Б ' + round1(prod.p) + ' · Ж ' + round1(prod.f) + ' · У ' + round1(prod.c) + (prod.code ? ' · код ' + esc(prod.code) : '') + '';
 const del = document.createElement('button');
 del.className = 'danger';
 del.textContent = 'Удалить';
-del.onclick = () => {
-state.products = state.products.filter((x) => x.id !== prod.id);
-saveState();
-renderProducts();
-};
+del.onclick = () => { state.products = state.products.filter((x) => x.id !== prod.id); saveState(); renderProducts(); };
 row.appendChild(del);
 list.appendChild(row);
 });
 }
 function renderBody() {
 const list = el('bodyList');
-list.innerHTML = '';
 const dates = Object.keys(state.body).sort().reverse();
-if (!dates.length) {
-list.innerHTML = 'Замеров пока нет.';
-return;
-}
+list.innerHTML = dates.length ? '' : 'Замеров пока нет.';
 dates.slice(0, 60).forEach((date) => {
-const entry = state.body[date];
+const e = state.body[date];
+const parts = [];
+if (e.weight !== null && e.weight !== undefined) parts.push('Вес: ' + round1(e.weight) + ' кг');
+if (e.steps !== null && e.steps !== undefined) parts.push('Шаги: ' + Math.round(e.steps));
 const row = document.createElement('div');
 row.className = 'row';
-const parts = [];
-if (entry.weight !== null && entry.weight !== undefined) parts.push(Вес: ${round1(entry.weight)} кг);
-if (entry.steps !== null && entry.steps !== undefined) parts.push(Шаги: ${Math.round(entry.steps)});
-row.innerHTML = <div><div><strong>${date}</strong></div><div class="meta">${parts.join(' · ') || 'Нет данных'}</div></div>;
+row.innerHTML = '' + date + '' + (parts.join(' · ') || 'Нет данных') + '';
 list.appendChild(row);
 });
 }
-el('diaryDate').addEventListener('change', renderDiary);
-el('addDiaryBtn').addEventListener('click', () => {
-const prod = state.products.find((p) => p.id === el('diaryProduct').value);
+el('diaryDate').onchange = renderDiary;
+el('addDiaryBtn').onclick = () => {
+const q = el('diaryProductInput').value.trim().toLowerCase();
+const prod = state.products.find((p) => p.name.toLowerCase() === q) || state.products.find((p) => q && p.name.toLowerCase().includes(q));
 const grams = toNum(el('diaryGrams').value);
 if (!prod || !grams || grams <= 0) {
-alert('Выберите продукт и укажите граммы.');
+alert('Сначала добавьте продукт во вкладке «Продукты», затем выберите его здесь и укажите граммы.');
 return;
 }
 const date = el('diaryDate').value || todayStr();
-const factor = grams / 100;
+const k = grams / 100;
 if (!state.diary[date]) state.diary[date] = [];
-state.diary[date].push({
-name: prod.name,
-grams,
-kcal: prod.kcal * factor,
-p: prod.p * factor,
-f: prod.f * factor,
-c: prod.c * factor
-});
+state.diary[date].push({ name: prod.name, grams, kcal: prod.kcal * k, p: prod.p * k, f: prod.f * k, c: prod.c * k });
+el('diaryProductInput').value = '';
 el('diaryGrams').value = '';
 saveState();
 renderDiary();
-});
+};
 function upsertProduct({ code, name, kcal, p, f, c }) {
 const cleanCode = (code || '').trim();
 const existing = cleanCode ? state.products.find((x) => x.code === cleanCode) : null;
@@ -446,50 +327,27 @@ p: round1(p),
 f: round1(f),
 c: round1(c)
 };
-if (existing) {
-state.products = state.products.map((x) => (x.id === existing.id ? item : x));
-} else {
-state.products.unshift(item);
-}
+state.products = existing ? state.products.map((x) => (x.id === existing.id ? item : x)) : [item, ...state.products];
 saveState();
 renderProducts();
-return item;
 }
-el('saveProdBtn').addEventListener('click', () => {
+el('saveProdBtn').onclick = () => {
 const name = el('prodName').value.trim();
 const kcal = toNum(el('prodKcal').value);
-if (!name || kcal === null) {
-alert('Укажите название и калорийность на 100 г.');
-return;
-}
-upsertProduct({
-code: el('prodCode').value,
-name,
-kcal,
-p: toNum(el('prodP').value) || 0,
-f: toNum(el('prodF').value) || 0,
-c: toNum(el('prodC').value) || 0
-});
-el('prodCode').value = '';
-el('prodName').value = '';
-el('prodKcal').value = '';
-el('prodP').value = '';
-el('prodF').value = '';
-el('prodC').value = '';
-});
-function extractProductCode(raw) {
+if (!name || kcal === null) { alert('Укажите название и калорийность на 100 г.'); return; }
+upsertProduct({ code: el('prodCode').value, name, kcal, p: toNum(el('prodP').value) || 0, f: toNum(el('prodF').value) || 0, c: toNum(el('prodC').value) || 0 });
+['prodCode', 'prodName', 'prodKcal', 'prodP', 'prodF', 'prodC'].forEach((id) => { el(id).value = ''; });
+};
+function extractCode(raw) {
 const text = String(raw || '').trim().replace(/\u001d/g, '');
-const gs1 = text.match(/(?:\(01\)|^01|01)(\d{14})/);
-if (gs1) {
-const gtin14 = gs1[1];
-return gtin14.startsWith('0') ? gtin14.slice(1) : gtin14;
-}
+const gs1 = text.match(/(?:\(01\)|01)(\d{14})/);
+if (gs1) return gs1[1].startsWith('0') ? gs1[1].slice(1) : gs1[1];
 const digits = text.replace(/\D/g, '');
 if (digits.length === 14 && digits.startsWith('0')) return digits.slice(1);
 return digits || text;
 }
-async function handleScannedCode(rawText) {
-const code = extractProductCode(rawText);
+async function handleCode(raw) {
+const code = extractCode(raw);
 const local = state.products.find((x) => x.code === code);
 if (local) {
 el('prodCode').value = local.code;
@@ -498,136 +356,73 @@ el('prodKcal').value = local.kcal;
 el('prodP').value = local.p;
 el('prodF').value = local.f;
 el('prodC').value = local.c;
-el('scanStatus').textContent = Найдено в вашей базе: ${local.name};
+el('scanStatus').textContent = 'Найдено в вашей базе: ' + local.name;
 return;
 }
-el('scanStatus').textContent = Ищу код ${code} в Open Food Facts...;
+el('scanStatus').textContent = 'Ищу код ' + code + ' в Open Food Facts...';
 try {
-const res = await fetch(https://openfoodfacts.org{encodeURIComponent(code)}.json?fields=product_name,product_name_ru,nutriments);
+const res = await fetch('openfoodfacts.org' + encodeURIComponent(code) + '.json?fields=product_name,product_name_ru,nutriments');
 const data = await res.json();
 if (data && data.status === 1 && data.product) {
-const prod = data.product;
-const n = prod.nutriments || {};
+const n = data.product.nutriments || {};
 const kcal100 = toNum(n['energy-kcal_100g']) ?? (toNum(n['energy-kj_100g']) !== null ? toNum(n['energy-kj_100g']) / 4.184 : null);
-const name = (prod.product_name_ru || prod.product_name || '').trim();
-const p = toNum(n.proteins_100g) || 0;
-const f = toNum(n.fat_100g) || 0;
-const c = toNum(n.carbohydrates_100g) || 0;
+const name = (data.product.product_name_ru || data.product.product_name || '').trim();
 if (name && kcal100 !== null) {
-upsertProduct({ code, name, kcal: kcal100, p, f, c });
-el('scanStatus').textContent = Добавлено из Open Food Facts: ${name} (${round1(kcal100)} ккал / 100 г).;
+upsertProduct({ code, name, kcal: kcal100, p: toNum(n.proteins_100g) || 0, f: toNum(n.fat_100g) || 0, c: toNum(n.carbohydrates_100g) || 0 });
+el('scanStatus').textContent = 'Добавлено из Open Food Facts: ' + name;
 return;
 }
 }
-} catch {
-// Переход к ручной форме ниже
-}
+} catch {}
 el('prodCode').value = code;
-el('prodName').value = '';
-el('prodKcal').value = '';
-el('prodP').value = '';
-el('prodF').value = '';
-el('prodC').value = '';
-el('scanStatus').textContent = Код ${code} не найден — заполните поля вручную ниже.;
+el('scanStatus').textContent = 'Код ' + code + ' не найден — заполните поля вручную ниже.';
 el('productFormCard').scrollIntoView({ behavior: 'smooth' });
 el('prodName').focus();
 }
 let scanner = null;
 async function stopScanner() {
-if (scanner) {
-try {
-await scanner.stop();
-await scanner.clear();
-} catch {}
-scanner = null;
-}
+if (scanner) { try { await scanner.stop(); await scanner.clear(); } catch {} scanner = null; }
 el('stopScanBtn').classList.add('hidden');
 el('scanBtn').classList.remove('hidden');
 }
-el('scanBtn').addEventListener('click', async () => {
-if (typeof Html5Qrcode === 'undefined') {
-el('scanStatus').textContent = 'Библиотека сканера не загрузилась (нужен интернет).';
-return;
-}
+el('scanBtn').onclick = async () => {
+if (typeof Html5Qrcode === 'undefined') { el('scanStatus').textContent = 'Нужен интернет для загрузки сканера.'; return; }
 scanner = new Html5Qrcode('reader', {
-formatsToSupport: [
-Html5QrcodeSupportedFormats.EAN_13,
-Html5QrcodeSupportedFormats.EAN_8,
-Html5QrcodeSupportedFormats.QR_CODE
-],
+formatsToSupport: [Html5QrcodeSupportedFormats.EAN_13, Html5QrcodeSupportedFormats.EAN_8, Html5QrcodeSupportedFormats.QR_CODE],
 useBarCodeDetectorIfSupported: true
 });
 el('scanBtn').classList.add('hidden');
 el('stopScanBtn').classList.remove('hidden');
-el('scanStatus').textContent = 'Наведите камеру на штрихкод или QR-код...';
 try {
-await scanner.start(
-{ facingMode: 'environment' },
-{ fps: 10, qrbox: { width: 280, height: 150 } },
-async (decodedText) => {
-await stopScanner();
-await handleScannedCode(decodedText);
-},
-() => {}
-);
+await scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 280, height: 150 } }, async (txt) => { await stopScanner(); await handleCode(txt); }, () => {});
 } catch {
 await stopScanner();
-el('scanStatus').textContent = 'Не удалось открыть камеру. Проверьте разрешение в браузере.';
+el('scanStatus').textContent = 'Не удалось открыть камеру. Проверьте разрешение.';
 }
-});
-el('stopScanBtn').addEventListener('click', stopScanner);
-el('saveBodyBtn').addEventListener('click', () => {
+};
+el('stopScanBtn').onclick = stopScanner;
+el('saveBodyBtn').onclick = () => {
 const date = el('bodyDate').value || todayStr();
 const weight = toNum(el('bodyWeight').value);
 const steps = toNum(el('bodySteps').value);
-if (weight === null && steps === null) {
-alert('Введите вес или шаги.');
-return;
-}
+if (weight === null && steps === null) { alert('Введите вес или шаги.'); return; }
 const prev = state.body[date] || {};
-state.body[date] = {
-weight: weight !== null ? weight : prev.weight ?? null,
-steps: steps !== null ? Math.round(steps) : prev.steps ?? null
-};
+state.body[date] = { weight: weight !== null ? weight : (prev.weight ?? null), steps: steps !== null ? Math.round(steps) : (prev.steps ?? null) };
 el('bodyWeight').value = '';
 el('bodySteps').value = '';
 saveState();
 renderBody();
-});
-function normalizeDate(val) {
-if (val === null || val === undefined || val === '') return null;
-const s = String(val).trim();
+};
+function normDate(val) {
+const s = String(val || '').trim();
 if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
 if (/^\d{10,13}$/.test(s)) {
-const ms = s.length === 10 ? Number(s) * 1000 : Number(s);
-const d = new Date(ms);
-if (!Number.isNaN(d.getTime())) {
-const offset = d.getTimezoneOffset() * 60000;
-return new Date(d.getTime() - offset).toISOString().slice(0, 10);
-}
+const d = new Date(s.length === 10 ? Number(s) * 1000 : Number(s));
+if (!Number.isNaN(d.getTime())) return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 return null;
 }
-function extractFromRow(row) {
-let date = null, steps = null, weight = null;
-for (const [k, v] of Object.entries(row)) {
-const key = k.toLowerCase();
-if (!date && (key.includes('date') || key.includes('time') || key.includes('дата'))) {
-date = normalizeDate(v);
-}
-if (typeof v === 'string' && v.trim().startsWith('{')) {
-try {
-const obj = JSON.parse(v);
-if (obj.steps !== undefined) steps = toNum(obj.steps);
-if (obj.weight !== undefined) weight = toNum(obj.weight);
-} catch {}
-}
-if (steps === null && (key.includes('step') || key.includes('шаг'))) steps = toNum(v);
-if (weight === null && (key.includes('weight') || key.includes('вес'))) weight = toNum(v);
-}
-return { date, steps, weight };
-}
-el('csvInput').addEventListener('change', (e) => {
+el('csvInput').onchange = (e) => {
 const file = e.target.files[0];
 if (!file) return;
 Papa.parse(file, {
@@ -636,55 +431,57 @@ skipEmptyLines: true,
 complete: (results) => {
 let updated = 0;
 results.data.forEach((row) => {
-const { date, steps, weight } = extractFromRow(row);
+let date = null, steps = null, weight = null;
+Object.entries(row).forEach(([k, v]) => {
+const key = k.toLowerCase();
+if (!date && (key.includes('date') || key.includes('time') || key.includes('дата'))) date = normDate(v);
+if (typeof v === 'string' && v.trim().startsWith('{')) {
+try { const o = JSON.parse(v); if (o.steps !== undefined) steps = toNum(o.steps); if (o.weight !== undefined) weight = toNum(o.weight); } catch {}
+}
+if (steps === null && (key.includes('step') || key.includes('шаг'))) steps = toNum(v);
+if (weight === null && (key.includes('weight') || key.includes('вес'))) weight = toNum(v);
+});
 if (!date || (steps === null && weight === null)) return;
 const prev = state.body[date] || {};
-state.body[date] = {
-weight: weight !== null ? weight : prev.weight ?? null,
-steps: steps !== null ? Math.round(steps) : prev.steps ?? null
-};
+state.body[date] = { weight: weight !== null ? weight : (prev.weight ?? null), steps: steps !== null ? Math.round(steps) : (prev.steps ?? null) };
 updated += 1;
 });
 saveState();
 renderBody();
-el('csvStatus').textContent = Обработано дат без дублей: ${updated}.;
+el('csvStatus').textContent = 'Обработано дат без дублей: ' + updated;
 e.target.value = '';
 }
 });
-});
-el('exportBtn').addEventListener('click', () => {
+};
+el('exportBtn').onclick = () => {
 const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
 a.href = url;
-a.download = diary-backup-${todayStr()}.json;
+a.download = 'diary-backup-' + todayStr() + '.json';
 a.click();
 URL.revokeObjectURL(url);
-});
-el('importBtn').addEventListener('click', () => el('importInput').click());
-el('importInput').addEventListener('change', async (e) => {
+};
+el('importBtn').onclick = () => el('importInput').click();
+el('importInput').onchange = async (e) => {
 const file = e.target.files[0];
 if (!file) return;
 try {
-const parsed = JSON.parse(await file.text());
+const saved = JSON.parse(await file.text());
 state = {
-products: Array.isArray(parsed.products) ? parsed.products : [],
-diary: parsed.diary && typeof parsed.diary === 'object' ? parsed.diary : {},
-body: parsed.body && typeof parsed.body === 'object' ? parsed.body : {}
+products: Array.isArray(saved.products) ? saved.products : [],
+diary: saved.diary && typeof saved.diary === 'object' ? saved.diary : {},
+body: saved.body && typeof saved.body === 'object' ? saved.body : {}
 };
 saveState();
 renderProducts();
 renderDiary();
 renderBody();
 alert('Копия загружена.');
-} catch {
-alert('Не удалось прочитать JSON-файл.');
-}
+} catch { alert('Не удалось прочитать JSON-файл.'); }
 e.target.value = '';
-});
-if ('serviceWorker' in navigator) {
-navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 renderProducts();
 renderDiary();
 renderBody();
