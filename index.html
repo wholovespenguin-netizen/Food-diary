@@ -99,6 +99,59 @@
     #reader { margin-top: 10px; border-radius: 10px; overflow: hidden; }
     #scanStatus { font-size: 14px; color: var(--muted); margin-top: 8px; }
     .hidden { display: none; }
+       
+    .food-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+    .food-name {
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .food-weight {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .food-macros {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .swipe-row {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      display: block; 
+      border-bottom: 1px solid var(--border);
+    }
+    .swipe-row:last-child { border-bottom: none; }
+
+    .swipe-content {
+      background: var(--card);
+      padding: 10px 0;
+      transition: transform 0.2s ease;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .swipe-delete {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 72px;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      z-index: 1;
+      margin-top: 0;
+      padding: 0;
+    }
   </style>
 </head>
 <body>
@@ -262,7 +315,58 @@ addLib(['https:', '', 'cdn.jsdelivr.net', 'npm', 'papaparse@5.4.1', 'papaparse.m
         el('tab-' + btn.dataset.tab).classList.add('active');
       });
     });
+function enableSwipe(elRow) {
+  const content = elRow.querySelector('.swipe-content');
+  if (!content) return;
 
+  let startX = 0;
+  let currentX = 0;
+  let isDragging = false;
+  const threshold = 50;     
+  const maxShift = 72;      
+  const onStart = (x) => {
+    startX = x;
+    currentX = 0;
+    isDragging = true;
+    content.style.transition = 'none';
+  };
+
+  const onMove = (x) => {
+    if (!isDragging) return;
+    currentX = x - startX;
+  
+    const shift = Math.max(-maxShift, Math.min(0, currentX));
+    content.style.transform = `translateX(${shift}px)`;
+  };
+
+  const onEnd = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    content.style.transition = 'transform 0.2s ease';
+    if (currentX < -threshold) {
+      content.style.transform = `translateX(-${maxShift}px)`;
+    } else {
+      content.style.transform = 'translateX(0)';
+    }
+    currentX = 0;
+  };
+
+  elRow.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+  elRow.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+  elRow.addEventListener('touchend', onEnd);
+
+  elRow.addEventListener('mousedown', (e) => {
+    onStart(e.clientX);
+    const onMouseMove = (e2) => onMove(e2.clientX);
+    const onMouseUp = () => {
+      onEnd();
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseup', onMouseUp);
+    };
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+  });
+}
   function renderDiary() {
   const date = el('diaryDate').value || todayStr();
   const items = state.diary[date] || [];
@@ -314,23 +418,29 @@ addLib(['https:', '', 'cdn.jsdelivr.net', 'npm', 'papaparse@5.4.1', 'papaparse.m
           const realIndex = items.indexOf(item);
 
           const row = document.createElement('div');
-          row.className = 'row';
+          row.className = 'row swipe-row';
 
           const info = document.createElement('div');
+          info.className = 'food-info';
           info.innerHTML =
-            esc(item.name || item.product) + ' — ' + round1(item.grams) + ' г' +
-            ' ' + round1(item.kcal) + ' ккал · Б ' + round1(item.p) +
-            ' · Ж ' + round1(item.f) + ' · У ' + round1(item.c);
+             <div class="food-name">${esc(item.name || item.product)}</div>
+  <div class="food-weight">${round1(item.grams)} г</div>
+  <div class="food-macros">${round1(item.kcal)} ккал · Б ${round1(item.p)} · Ж ${round1(item.f)} · У ${round1(item.c)}</div>;
 
           const del = document.createElement('button');
           del.type = 'button';
-          del.className = 'danger';
-          del.textContent = 'Удалить';
-          del.addEventListener('click', () => {
+          del.className = 'danger swipe-delete';
+          del.innerHTML = '🗑';
+          del.setAttribute('aria-label', 'Удалить');
+del.addEventListener('click', () => {
             state.diary[date].splice(realIndex, 1);
             saveState();
             renderDiary(); 
           });
+
+        const content = document.createElement('div');
+content.className = 'swipe-content';
+content.appendChild(info);
 
           row.appendChild(info);
           row.appendChild(del);
