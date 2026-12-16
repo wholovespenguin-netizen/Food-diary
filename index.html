@@ -341,13 +341,7 @@ addLib(['https:', '', 'cdn.jsdelivr.net', 'npm', 'papaparse@5.4.1', 'papaparse.m
       list.appendChild(groupDiv);
     });
   }
-}
-renderDiary();
-});
-row.appendChild(info);
-row.appendChild(del);
-list.appendChild(row);
-});
+
 el('sumKcal').textContent = round1(kcal);
 el('sumP').textContent = round1(p);
 el('sumF').textContent = round1(f);
@@ -419,6 +413,7 @@ kcal: prod.kcal * factor,
 p: prod.p * factor,
 f: prod.f * factor,
 c: prod.c * factor
+mealType: mealType 
 });
 el('diaryProductInput').value = '';
 el('diaryGrams').value = '';
@@ -436,7 +431,6 @@ kcal: round1(data.kcal),
 p: round1(data.p),
 f: round1(data.f),
 c: round1(data.c),
-mealType: mealType
 };
 state.products = existing ? state.products.map((x) => (x.id === existing.id ? item : x)) : [item].concat(state.products);
 saveState();
