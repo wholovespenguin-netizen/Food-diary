@@ -142,6 +142,8 @@
     }
 
     .swipe-delete {
+        touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
       position: absolute;
       top: 0;
       right: -72px;               
@@ -333,12 +335,13 @@ function enableSwipe(elRow) {
   let isDragging = false;
   const threshold = 50;     
   const maxShift = 72;      
-  const onStart = (x) => {
-    startX = x;
-    currentX = 0;
-    isDragging = true;
-    content.style.transition = 'none';
-  };
+  const onStart = (x, target) => {
+  if (target && target.closest('.swipe-delete')) return;
+  startX = x;
+  currentX = 0;
+  isDragging = true;
+  content.style.transition = 'none';
+};
 
   const onMove = (x) => {
     if (!isDragging) return;
@@ -362,7 +365,7 @@ function enableSwipe(elRow) {
     currentX = 0;
   };
 
-  elRow.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+ elRow.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX, e.target), { passive: true });
   elRow.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
   elRow.addEventListener('touchend', onEnd);
 
@@ -448,10 +451,14 @@ function enableSwipe(elRow) {
   del.innerHTML = '🗑';
   del.addEventListener('click', () => {
     state.diary[date].splice(realIndex, 1);
-    saveState();
-    renderDiary();
-  });
-
+    del.addEventListener('touchend', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  state.diary[date].splice(realIndex, 1);
+  saveState();
+  renderDiary();
+});
+  
   row.appendChild(content);
   row.appendChild(del);
   groupDiv.appendChild(row);
