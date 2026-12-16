@@ -476,11 +476,12 @@ function enableSwipe(elRow) {
   row.appendChild(del);
   groupDiv.appendChild(row);
   enableSwipe(row);
-});   // закрывает meal.items.forEach
-}     // закрывает else
+});   
+}     
 
 list.appendChild(groupDiv);
-});   // закрывает Object.values(meals).forEach
+});   
+}     
 
 el('sumKcal').textContent = round1(kcal);
 el('sumP').textContent = round1(p);
