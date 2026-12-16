@@ -388,7 +388,7 @@ list.appendChild(row);
 }
 el('diaryDate').addEventListener('change', renderDiary);
 el('addDiaryBtn').addEventListener('click', () => {
-  const mealType = document.getElementById('mealTypeSelect').value;
+const mealType = el('mealTypeSelect').value;
 const q = el('diaryProductInput').value.trim().toLowerCase();
 const prod = state.products.find((p) => p.name.toLowerCase() === q) ||
 state.products.find((p) => q && p.name.toLowerCase().includes(q));
@@ -410,7 +410,6 @@ c: prod.c * factor
 });
 el('diaryProductInput').value = '';
 el('diaryGrams').value = '';
- el ('mealType: mealType').value = '';
 saveState();
 renderDiary();
 });
@@ -424,7 +423,8 @@ name: data.name.trim(),
 kcal: round1(data.kcal),
 p: round1(data.p),
 f: round1(data.f),
-c: round1(data.c)
+c: round1(data.c),
+mealType: mealType
 };
 state.products = existing ? state.products.map((x) => (x.id === existing.id ? item : x)) : [item].concat(state.products);
 saveState();
