@@ -424,40 +424,39 @@ function enableSwipe(elRow) {
         empty.textContent = 'Нет записей';
         groupDiv.appendChild(empty);
       } else {
-        meal.items.forEach(item => {
-        
-          const realIndex = items.indexOf(item);
+       meal.items.forEach(item => {
+  const realIndex = items.indexOf(item);
 
-          const row = document.createElement('div');
-          row.className = 'row swipe-row';
+  const row = document.createElement('div');
+  row.className = 'row swipe-row';
 
-         const info = document.createElement('div');
-info.className = 'food-info';
-info.innerHTML = `
-  <div class="food-name">${esc(item.name || item.product)}</div>
-  <div class="food-weight">${round1(item.grams)} г</div>
-  <div class="food-macros">${round1(item.kcal)} ккал · Б ${round1(item.p)} · Ж ${round1(item.f)} · У ${round1(item.c)}</div>
-`;
+  const info = document.createElement('div');
+  info.className = 'food-info';
+  info.innerHTML = `
+    <div class="food-name">${esc(item.name || item.product)}</div>
+    <div class="food-weight">${round1(item.grams)} г</div>
+    <div class="food-macros">${round1(item.kcal)} ккал · Б ${round1(item.p)} · Ж ${round1(item.f)} · У ${round1(item.c)}</div>
+  `;
 
-          const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'danger swipe-delete';
-          del.innerHTML = '🗑';
-          del.setAttribute('aria-label', 'Удалить');
-del.addEventListener('click', () => {
-            state.diary[date].splice(realIndex, 1);
-            saveState();
-            renderDiary(); 
-          });
+  const content = document.createElement('div');
+  content.className = 'swipe-content';
+  content.appendChild(info);
 
-        const content = document.createElement('div');
-content.className = 'swipe-content';
-content.appendChild(info);
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'danger swipe-delete';
+  del.innerHTML = '🗑';
+  del.addEventListener('click', () => {
+    state.diary[date].splice(realIndex, 1);
+    saveState();
+    renderDiary();
+  });
 
-          row.appendChild(info);
-          row.appendChild(del);
-          groupDiv.appendChild(row);
-        });
+  row.appendChild(content);
+  row.appendChild(del);
+  groupDiv.appendChild(row);
+  enableSwipe(row);
+});
       }
 
       list.appendChild(groupDiv);
