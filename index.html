@@ -449,26 +449,38 @@ function enableSwipe(elRow) {
   del.type = 'button';
   del.className = 'danger swipe-delete';
   del.innerHTML = '🗑';
-  del.addEventListener('click', () => {
+
+  // Удаление по клику (ПК)
+  del.addEventListener('click', (e) => {
+    e.stopPropagation();
     state.diary[date].splice(realIndex, 1);
-    del.addEventListener('touchend', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  state.diary[date].splice(realIndex, 1);
-  saveState();
-  renderDiary();
-});
-  
+    saveState();
+    renderDiary();
+  });
+
+  // Удаление по касанию (телефон)
+  let touched = false;
+  del.addEventListener('touchstart', () => { touched = true; }, { passive: true });
+  del.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (touched) {
+      touched = false;
+      state.diary[date].splice(realIndex, 1);
+      saveState();
+      renderDiary();
+    }
+  });
+
   row.appendChild(content);
   row.appendChild(del);
   groupDiv.appendChild(row);
   enableSwipe(row);
-});
-      }
+});   // закрывает meal.items.forEach
+}     // закрывает else
 
-      list.appendChild(groupDiv);
-    });
-  }
+list.appendChild(groupDiv);
+});   // закрывает Object.values(meals).forEach
 
 el('sumKcal').textContent = round1(kcal);
 el('sumP').textContent = round1(p);
