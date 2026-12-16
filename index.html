@@ -118,6 +118,13 @@
 
     <div class="card">
       <h2>Добавить приём пищи</h2>
+      <label for="meal-type">Приём пищи</label>
+<select id="meal-type">
+  <option value="breakfast">Завтрак</option>
+  <option value="lunch">Обед</option>
+  <option value="dinner">Ужин</option>
+  <option value="snack">Перекус</option>
+</select>
       <label for="diaryProductInput">Продукт из базы (начните вводить название)</label>
       <input id="diaryProductInput" type="text" list="diaryProductList" placeholder="Например, творог">
       <datalist id="diaryProductList"></datalist>
