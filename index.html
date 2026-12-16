@@ -263,7 +263,7 @@ addLib(['https:', '', 'cdn.jsdelivr.net', 'npm', 'papaparse@5.4.1', 'papaparse.m
       });
     });
 
-    function renderDiary() {
+  function renderDiary() {
   const date = el('diaryDate').value || todayStr();
   const items = state.diary[date] || [];
   let kcal = 0;
@@ -271,65 +271,77 @@ addLib(['https:', '', 'cdn.jsdelivr.net', 'npm', 'papaparse@5.4.1', 'papaparse.m
   let f = 0;
   let c = 0;
   const list = el('diaryList');
+  items.forEach(item => {
+    kcal += item.kcal || 0;
+    p += item.p || 0;
+    f += item.f || 0;
+    c += item.c || 0;
+  });
   if (!items.length) {
     list.innerHTML = '<div class="meta">За эту дату записей пока нет.</div>';
-    return;
-  }
-  const meals = {
-    breakfast: { title: 'Завтрак', items: [] },
-    lunch: { title: 'Обед', items: [] },
-    dinner: { title: 'Ужин', items: [] },
-    snack: { title: 'Перекус', items: [] }
-  };
-  items.forEach(item => {
-    const type = item.mealType || 'snack';
-    if (meals[type]) meals[type].items.push(item);
-  });
-  list.innerHTML = '';
-  Object.values(meals).forEach(meal => {
-    const groupDiv = document.createElement('div');
-    groupDiv.style.marginBottom = '12px';
-    const title = document.createElement('h4');
-    title.textContent = meal.title;
-    title.style.margin = '8px 0 4px';
-    groupDiv.appendChild(title);
-    if (!meal.items.length) {
-      const empty = document.createElement('div');
-      empty.className = 'meta';
-      empty.textContent = 'Нет записей';
-      groupDiv.appendChild(empty);
-    } else {
-      meal.items.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'row';
-        row.innerHTML = `
-          <span>${item.name || item.product} — ${item.grams} г</span>
-          <span>${Math.round(item.kcal || 0)} ккал</span>
-        `;
-        groupDiv.appendChild(row);
-      });
-    }
-    list.appendChild(groupDiv);
-  });
-      items.forEach((item, idx) => {
-        kcal += item.kcal;
-        p += item.p;
-        f += item.f;
-        c += item.c;
+  } else {
+    const meals = {
+      breakfast: { title: 'Завтрак', items: [] },
+      lunch: { title: 'Обед', items: [] },
+      dinner: { title: 'Ужин', items: [] },
+      snack: { title: 'Перекус', items: [] }
+    };
 
-        const row = document.createElement('div');
-        row.className = 'row';
-        const info = document.createElement('div');
-        info.innerHTML =
-'' + esc(item.name) + ' — ' + round1(item.grams) + ' г' +
-' ' + round1(item.kcal) + ' ккал · Б ' + round1(item.p) + ' · Ж ' + round1(item.f) + ' · У ' + round1(item.c) + '';
-const del = document.createElement('button');
-del.type = 'button';
-del.className = 'danger';
-del.textContent = 'Удалить';
-del.addEventListener('click', () => {
-state.diary[date].splice(idx, 1);
-saveState();
+    items.forEach(item => {
+      const type = item.mealType || 'snack';
+      if (meals[type]) meals[type].items.push(item);
+    });
+
+    list.innerHTML = '';
+
+    Object.values(meals).forEach(meal => {
+      const groupDiv = document.createElement('div');
+      groupDiv.style.marginBottom = '12px';
+
+      const title = document.createElement('h4');
+      title.textContent = meal.title;
+      title.style.margin = '8px 0 4px';
+      groupDiv.appendChild(title);
+
+      if (!meal.items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'meta';
+        empty.textContent = 'Нет записей';
+        groupDiv.appendChild(empty);
+      } else {
+        meal.items.forEach(item => {
+        
+          const realIndex = items.indexOf(item);
+
+          const row = document.createElement('div');
+          row.className = 'row';
+
+          const info = document.createElement('div');
+          info.innerHTML =
+            esc(item.name || item.product) + ' — ' + round1(item.grams) + ' г' +
+            ' ' + round1(item.kcal) + ' ккал · Б ' + round1(item.p) +
+            ' · Ж ' + round1(item.f) + ' · У ' + round1(item.c);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'danger';
+          del.textContent = 'Удалить';
+          del.addEventListener('click', () => {
+            state.diary[date].splice(realIndex, 1);
+            saveState();
+            renderDiary(); 
+          });
+
+          row.appendChild(info);
+          row.appendChild(del);
+          groupDiv.appendChild(row);
+        });
+      }
+
+      list.appendChild(groupDiv);
+    });
+  }
+}
 renderDiary();
 });
 row.appendChild(info);
