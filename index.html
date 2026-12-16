@@ -264,15 +264,53 @@ addLib(['https:', '', 'cdn.jsdelivr.net', 'npm', 'papaparse@5.4.1', 'papaparse.m
     });
 
     function renderDiary() {
-      const date = el('diaryDate').value || todayStr();
-      const items = state.diary[date] || [];
-      let kcal = 0;
-      let p = 0;
-      let f = 0;
-      let c = 0;
-      const list = el('diaryList');
-      list.innerHTML = items.length ? '' : '<div class="meta">За эту дату записей пока нет.</div>';
-
+  const date = el('diaryDate').value || todayStr();
+  const items = state.diary[date] || [];
+  let kcal = 0;
+  let p = 0;
+  let f = 0;
+  let c = 0;
+  const list = el('diaryList');
+  if (!items.length) {
+    list.innerHTML = '<div class="meta">За эту дату записей пока нет.</div>';
+    return;
+  }
+  const meals = {
+    breakfast: { title: 'Завтрак', items: [] },
+    lunch: { title: 'Обед', items: [] },
+    dinner: { title: 'Ужин', items: [] },
+    snack: { title: 'Перекус', items: [] }
+  };
+  items.forEach(item => {
+    const type = item.mealType || 'snack';
+    if (meals[type]) meals[type].items.push(item);
+  });
+  list.innerHTML = '';
+  Object.values(meals).forEach(meal => {
+    const groupDiv = document.createElement('div');
+    groupDiv.style.marginBottom = '12px';
+    const title = document.createElement('h4');
+    title.textContent = meal.title;
+    title.style.margin = '8px 0 4px';
+    groupDiv.appendChild(title);
+    if (!meal.items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'meta';
+      empty.textContent = 'Нет записей';
+      groupDiv.appendChild(empty);
+    } else {
+      meal.items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = `
+          <span>${item.name || item.product} — ${item.grams} г</span>
+          <span>${Math.round(item.kcal || 0)} ккал</span>
+        `;
+        groupDiv.appendChild(row);
+      });
+    }
+    list.appendChild(groupDiv);
+  });
       items.forEach((item, idx) => {
         kcal += item.kcal;
         p += item.p;
@@ -350,6 +388,7 @@ list.appendChild(row);
 }
 el('diaryDate').addEventListener('change', renderDiary);
 el('addDiaryBtn').addEventListener('click', () => {
+  const mealType = document.getElementById('mealTypeSelect').value;
 const q = el('diaryProductInput').value.trim().toLowerCase();
 const prod = state.products.find((p) => p.name.toLowerCase() === q) ||
 state.products.find((p) => q && p.name.toLowerCase().includes(q));
@@ -371,6 +410,7 @@ c: prod.c * factor
 });
 el('diaryProductInput').value = '';
 el('diaryGrams').value = '';
+ el ('mealType: mealType').value = '';
 saveState();
 renderDiary();
 });
