@@ -137,10 +137,14 @@
       width: 100%;
     }
 
+        .swipe-row.row {
+      display: block;
+    }
+
     .swipe-delete {
       position: absolute;
       top: 0;
-      right: 0;
+      right: -72px;               
       height: 100%;
       width: 72px;
       border-radius: 0;
@@ -151,6 +155,11 @@
       z-index: 1;
       margin-top: 0;
       padding: 0;
+      transition: right 0.2s ease;
+    }
+
+    .swipe-row.open .swipe-delete {
+      right: 0;
     }
   </style>
 </head>
@@ -339,14 +348,16 @@ function enableSwipe(elRow) {
     content.style.transform = `translateX(${shift}px)`;
   };
 
-  const onEnd = () => {
+   const onEnd = () => {
     if (!isDragging) return;
     isDragging = false;
     content.style.transition = 'transform 0.2s ease';
     if (currentX < -threshold) {
       content.style.transform = `translateX(-${maxShift}px)`;
+      elRow.classList.add('open');    
     } else {
       content.style.transform = 'translateX(0)';
+      elRow.classList.remove('open');   
     }
     currentX = 0;
   };
